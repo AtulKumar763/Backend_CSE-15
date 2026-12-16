@@ -25,3 +25,6 @@ server.listen(3000, () => {
   console.log("Server is running...");
 });
 
+// summary :
+// This code creates a basic HTTP server using Node.js that listens on port 3000. 
+// It handles three routes: the root URL ("/") displays "Home Page", the "/about" URL displays "About Page", and any other URL returns a 404 status code with a "Page Not Found" message and a link to return to the home page.
