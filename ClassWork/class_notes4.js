@@ -17,3 +17,5 @@ server.listen(3000, () => {
     console.log("Server running on port 3000");
 });
 
+//summary : 
+// This code creates an HTTP server using Node.js's built-in http module. The server listens on port 3000 and responds to every incoming request with a JSON object containing an id of 1 and a name of "laptop". The response is sent with the appropriate Content-Type header set to "application/json".
