@@ -56,3 +56,5 @@ promise.catch((error) => {
 });
 
 // async await
+
+// summary : This code demonstrates the difference between synchronous and asynchronous execution in JavaScript. It shows how synchronous code blocks the execution of subsequent operations, while asynchronous code allows tasks to run concurrently. Additionally, it introduces Promises, which represent the eventual completion or failure of an asynchronous operation, and provides an example of handling both resolved and rejected promises.
