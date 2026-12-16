@@ -21,3 +21,6 @@ emitter.on("response", (name, id) => {
 
 // Emit the event
 emitter.emit("response", "Atul", 101);
+
+//summary : 
+// This code demonstrates the use of Node.js's built-in events module to create an EventEmitter object. It registers two listeners for the "response" event, which log the name and ID passed as arguments when the event is emitted. When the "response" event is emitted with the name "Atul" and ID 101, both listeners are triggered, and their respective messages are displayed in the console.
