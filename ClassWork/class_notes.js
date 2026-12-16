@@ -55,3 +55,4 @@ promise.catch((error) => {
     console.log(error);
 });
 
+// async await
