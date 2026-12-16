@@ -35,3 +35,5 @@ mongoose
     console.error('MongoDB connection failed:', err.message);
     process.exit(1);
   });
+
+  //summary : This code sets up an Express.js server that connects to a MongoDB database using Mongoose. It defines routes for handling student-related operations, includes middleware for JSON parsing, and provides error handling for validation errors, duplicate entries, and unknown routes. The server listens on a specified port and logs the connection status to the console.
