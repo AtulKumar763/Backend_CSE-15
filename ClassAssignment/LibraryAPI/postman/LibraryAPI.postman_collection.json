@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "LibraryAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "bookId",
+      "value": ""
+    },
+    {
+      "key": "issueId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Add book",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/books",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Wings of Fire\",\n  \"author\": \"A.P.J. Abdul Kalam\",\n  \"copies\": 3\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json(); if (d._id) pm.collectionVariables.set('bookId', d._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get all books",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books",
+        "header": []
+      }
+    },
+    {
+      "name": "Get one book",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/{{bookId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Update book",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/books/{{bookId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"copies\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "Issue book",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/issues",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul\",\n  \"bookId\": \"{{bookId}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json(); if (d._id) pm.collectionVariables.set('issueId', d._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get all issues",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/issues",
+        "header": []
+      }
+    },
+    {
+      "name": "Return book",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/issues/{{issueId}}/return",
+        "header": []
+      }
+    },
+    {
+      "name": "Return again (400)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/issues/{{issueId}}/return",
+        "header": []
+      }
+    },
+    {
+      "name": "Delete book",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/books/{{bookId}}",
+        "header": []
+      }
+    }
+  ]
+}
